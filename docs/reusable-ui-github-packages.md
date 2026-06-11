@@ -6,15 +6,15 @@ The Extrittio app should consume these packages through normal package imports. 
 
 ## Packages
 
-| Package                      | Use in consumer apps                                                |
-| ---------------------------- | ------------------------------------------------------------------- |
-| `@extrittio/app-shell`       | Application chrome, sidebar, top navbar, and error boundary.        |
-| `@extrittio/command-palette` | Reusable command palette shell.                                     |
-| `@extrittio/data-client`     | Axios client factory.                                               |
-| `@extrittio/interactions`    | Keyboard and focus helpers.                                         |
-| `@extrittio/navigation`      | Shared navigation and user/project types.                           |
-| `@extrittio/theme`           | Theme provider and theme CSS.                                       |
-| `@extrittio/ui`              | Shared toolbar, search, status, filter, and empty-state primitives. |
+| Package                      | Use in consumer apps                                                      |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| `@extrittio/app-shell`       | Workspace and public site chrome, navigation, footer, and error boundary. |
+| `@extrittio/command-palette` | Reusable command palette shell.                                           |
+| `@extrittio/data-client`     | Axios client factory.                                                     |
+| `@extrittio/interactions`    | Keyboard and focus helpers.                                               |
+| `@extrittio/navigation`      | Shared workspace and site navigation and user/project types.              |
+| `@extrittio/theme`           | Theme provider and theme CSS.                                             |
+| `@extrittio/ui`              | Workspace controls and public site content primitives.                    |
 
 ## Local Package Test
 
@@ -123,11 +123,11 @@ import "@extrittio/theme/theme.css";
 import "@extrittio/app-shell/styles.css";
 ```
 
-Use the shell in the consuming app:
+Use the workspace shell in the consuming app:
 
 ```tsx
 import { BrowserRouter } from "react-router-dom";
-import { AppShell } from "@extrittio/app-shell";
+import { WorkspaceShell } from "@extrittio/app-shell";
 import { ThemeProvider } from "@extrittio/theme";
 import type { NavGroup } from "@extrittio/navigation";
 
@@ -142,7 +142,7 @@ export function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
-        <AppShell
+        <WorkspaceShell
           productName="Internal Tool"
           collapsedProductName="IT"
           navGroups={navGroups}
@@ -150,12 +150,14 @@ export function App() {
           onToggleSidebar={() => undefined}
         >
           {/* routes */}
-        </AppShell>
+        </WorkspaceShell>
       </BrowserRouter>
     </ThemeProvider>
   );
 }
 ```
+
+`AppShell` remains available as a deprecated compatibility alias for `WorkspaceShell`.
 
 ## CI Publishing
 

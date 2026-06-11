@@ -4,7 +4,15 @@ import reactHooks from "eslint-plugin-react-hooks";
 import prettier from "eslint-config-prettier";
 
 export default tseslint.config(
-  { ignores: ["dist/", "packages/*/dist/", "src/types/openapi.ts"] },
+  {
+    ignores: [
+      "dist/",
+      "examples/*/.astro/",
+      "examples/*/dist/",
+      "packages/*/dist/",
+      "src/types/openapi.ts",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

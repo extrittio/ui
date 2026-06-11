@@ -70,9 +70,9 @@ export function RouterAdminApp() {
 
 For a complete non-Extrittio example, see `src/playground/router-admin-demo.tsx`.
 
-## GitHub Packages
+## Public npm Packages
 
-The workspace packages are configured for GitHub Packages with `publishConfig.registry` set to `https://npm.pkg.github.com`.
+The workspace packages are configured for the public npm registry with `publishConfig.registry` set to `https://registry.npmjs.org` and `publishConfig.access` set to `public`.
 
 Create local tarballs before publishing:
 
@@ -80,20 +80,20 @@ Create local tarballs before publishing:
 npm run pack:packages
 ```
 
-Publish all workspace packages after authenticating with GitHub Packages:
+Publish all workspace packages after authenticating with npm:
 
 ```bash
-npm login --scope=@extrittio --registry=https://npm.pkg.github.com
+npm login --registry=https://registry.npmjs.org
 npm run publish:packages
 ```
 
-Consumer apps need an `.npmrc` entry for the package scope:
+Consumer apps install directly from npm without an `.npmrc` entry or package registry token:
 
-```ini
-@extrittio:registry=https://npm.pkg.github.com
+```bash
+npm install @extrittio/theme @extrittio/ui @extrittio/app-shell
 ```
 
-See `docs/reusable-ui-github-packages.md` for the complete publish and consumer setup.
+See `docs/reusable-ui-npm-packages.md` for the complete publish and consumer setup.
 
 ## Runtime Boundaries
 

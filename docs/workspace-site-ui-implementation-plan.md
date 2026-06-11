@@ -288,7 +288,7 @@ No behavior should change during the rename except class names and exports.
 - Update root `README.md` package descriptions.
 - Update `packages/app-shell/README.md` with `WorkspaceShell` and `SiteShell` examples.
 - Update `packages/ui/README.md` with public site primitives.
-- Update `docs/reusable-ui-github-packages.md` to show `WorkspaceShell` as canonical while mentioning the deprecated `AppShell` alias.
+- Update `docs/reusable-ui-npm-packages.md` to show `WorkspaceShell` as canonical while mentioning the deprecated `AppShell` alias.
 
 ### Phase 7: Validation
 

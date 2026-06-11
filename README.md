@@ -41,7 +41,7 @@ npm run build:playground
 
 ## Release
 
-Packages publish to GitHub Packages under the `@extrittio` scope.
+Packages publish publicly to npm under the `@extrittio` scope.
 
 ```bash
 npm run pack:packages
@@ -50,13 +50,9 @@ npm run publish:packages
 
 The preferred release path is the GitHub Actions workflow in `.github/workflows/release.yml`, triggered by `ui-v*` tags or manual dispatch.
 
-Consumer apps need:
+Consumer apps can install the packages directly from npm without registry configuration or tokens.
 
-```ini
-@extrittio:registry=https://npm.pkg.github.com
-```
-
-See `docs/reusable-ui-github-packages.md` for the full consumer and publishing flow.
+See `docs/reusable-ui-npm-packages.md` for the full consumer and publishing flow.
 
 ## License
 

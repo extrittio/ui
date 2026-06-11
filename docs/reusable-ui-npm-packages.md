@@ -1,8 +1,8 @@
-# Publishing the UI Framework from `extrittio/ui`
+# Publishing the UI Framework to npm
 
-The reusable UI framework lives in `github.com/extrittio/ui` and publishes versioned npm packages to GitHub Packages under the `@extrittio` scope.
+The reusable UI framework lives in `github.com/extrittio/ui` and publishes versioned public npm packages under the `@extrittio` scope.
 
-The Extrittio app should consume these packages through normal package imports. During local development before a registry cutover, the app can keep a workspace copy of `packages/*`; after the first `@extrittio/*` release is available, remove the local workspace copy and install the same versions from GitHub Packages.
+Consumer apps should install these packages through normal npm package imports. During local development before the first npm release, a consumer app can keep a workspace copy of `packages/*`; after the first `@extrittio/*` release is available, remove the local workspace copy and install the same versions from npm.
 
 ## Packages
 
@@ -48,7 +48,7 @@ Also install the peer dependencies the app actually uses:
 npm install react react-dom react-router-dom @blueprintjs/core @blueprintjs/icons cmdk axios
 ```
 
-## Publish to GitHub Packages
+## Publish to npm
 
 The preferred release path is GitHub Actions in `github.com/extrittio/ui`. The workflow lives at:
 
@@ -61,7 +61,7 @@ It runs on:
 - tags matching `ui-v*`
 - manual `workflow_dispatch` runs from the GitHub Actions UI
 
-Before triggering a release, bump the package versions in `packages/*/package.json`. GitHub Packages will reject an already-published version.
+Before triggering a release, bump the package versions in `packages/*/package.json`. npm will reject an already-published version.
 
 Release by tag:
 
@@ -70,39 +70,22 @@ git tag ui-v0.1.1
 git push origin ui-v0.1.1
 ```
 
-The workflow runs `npm ci`, `npm run format:check`, `npm run lint`, `npm run build`, `npm run build:playground`, and then publishes the public package workspaces with `GITHUB_TOKEN`.
+The workflow runs `npm ci`, `npm run format:check`, `npm run lint`, `npm run build`, `npm run build:playground`, and then publishes the public package workspaces to npm with `NPM_TOKEN`.
 
-Manual local publishing is still possible when needed.
+For GitHub Actions publishing, create an npm automation token and save it as a repository secret named `NPM_TOKEN`.
 
-Authenticate locally with a GitHub personal access token that can write packages:
-
-```bash
-npm login --scope=@extrittio --registry=https://npm.pkg.github.com
-```
-
-Then publish all workspace packages:
+Manual local publishing is still possible when needed:
 
 ```bash
+npm login --registry=https://registry.npmjs.org
 npm run publish:packages
 ```
 
-The package `publishConfig.registry` fields point to `https://npm.pkg.github.com`, and `.npmrc` routes the `@extrittio` scope to GitHub Packages.
+The package `publishConfig.registry` fields point to `https://registry.npmjs.org`, and `publishConfig.access` is `public` so scoped packages are published publicly.
 
 ## Use from Another Repository
 
-In the consumer repository, add an `.npmrc` file:
-
-```ini
-@extrittio:registry=https://npm.pkg.github.com
-```
-
-For private packages, authenticate with a token that has `read:packages`. Locally, this can live in your user-level `~/.npmrc`:
-
-```ini
-//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
-```
-
-Then install the framework packages:
+Install the framework packages directly from npm:
 
 ```bash
 npm install \
@@ -113,6 +96,8 @@ npm install \
   @extrittio/command-palette \
   @extrittio/app-shell
 ```
+
+No `.npmrc` registry mapping or package read token is required for consumers.
 
 Import the styles once in the consumer app entrypoint:
 
@@ -158,15 +143,3 @@ export function App() {
 ```
 
 `AppShell` remains available as a deprecated compatibility alias for `WorkspaceShell`.
-
-## CI Publishing
-
-For GitHub Actions, the publishing job needs package write permission:
-
-```yaml
-permissions:
-  contents: read
-  packages: write
-```
-
-Use `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` for packages published from the same repository. For cross-organization or external publishing, use a PAT stored as a repository secret.

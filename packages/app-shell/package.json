@@ -37,7 +37,8 @@
     "build": "tsc -p tsconfig.json && cp src/*.css dist/ && cp styles.css dist/styles.css"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
   },
   "repository": {
     "type": "git",

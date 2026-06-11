@@ -36,7 +36,8 @@
     "build": "tsc -p tsconfig.json && cp src/command-palette.css dist/command-palette.css"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
   },
   "repository": {
     "type": "git",

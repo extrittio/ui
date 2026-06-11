@@ -1,6 +1,6 @@
 # Extrittio UI
 
-Reusable frontend packages for Extrittio workspace and public site applications.
+Reusable UI components for static and interactive sites.
 
 This repository owns the `@extrittio/*` UI package workspace:
 

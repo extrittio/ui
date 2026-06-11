@@ -2,7 +2,7 @@
   "name": "@extrittio/ui",
   "version": "0.1.0",
   "description": "Reusable Extrittio workspace controls and public site content primitives.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://github.com/extrittio/ui/tree/main/packages/ui#readme",
   "bugs": {
     "url": "https://github.com/extrittio/ui/issues"

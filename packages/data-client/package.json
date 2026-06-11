@@ -2,7 +2,7 @@
   "name": "@extrittio/data-client",
   "version": "0.1.0",
   "description": "Backend-agnostic Axios client factory with auth token and unauthorized hooks.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://github.com/extrittio/ui/tree/main/packages/data-client#readme",
   "bugs": {
     "url": "https://github.com/extrittio/ui/issues"

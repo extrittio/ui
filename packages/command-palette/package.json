@@ -2,7 +2,7 @@
   "name": "@extrittio/command-palette",
   "version": "0.1.0",
   "description": "Reusable Extrittio command palette shell built around cmdk.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://github.com/extrittio/ui/tree/main/packages/command-palette#readme",
   "bugs": {
     "url": "https://github.com/extrittio/ui/issues"

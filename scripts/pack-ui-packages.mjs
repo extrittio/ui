@@ -7,6 +7,15 @@ const scriptDir = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(scriptDir, "..");
 const packageDir = resolve(rootDir, "dist", "package-tarballs");
 const npmCacheDir = resolve(rootDir, "dist", ".npm-cache");
+const publicWorkspaces = [
+  "@extrittio/navigation",
+  "@extrittio/interactions",
+  "@extrittio/ui",
+  "@extrittio/theme",
+  "@extrittio/data-client",
+  "@extrittio/command-palette",
+  "@extrittio/app-shell",
+];
 
 function run(command, args) {
   const result = spawnSync(command, args, {
@@ -28,6 +37,14 @@ mkdirSync(packageDir, { recursive: true });
 mkdirSync(npmCacheDir, { recursive: true });
 
 run("npm", ["run", "build:packages"]);
-run("npm", ["pack", "--workspaces", "--pack-destination", packageDir]);
+for (const workspace of publicWorkspaces) {
+  run("npm", [
+    "pack",
+    "--workspace",
+    workspace,
+    "--pack-destination",
+    packageDir,
+  ]);
+}
 
 console.log(`\nPackage tarballs written to ${packageDir}`);

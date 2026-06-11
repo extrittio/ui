@@ -2,7 +2,7 @@
   "name": "@extrittio/theme",
   "version": "0.1.0",
   "description": "Extrittio dark theme provider and CSS custom property theme.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://github.com/extrittio/ui/tree/main/packages/theme#readme",
   "bugs": {
     "url": "https://github.com/extrittio/ui/issues"

@@ -57,3 +57,7 @@ Consumer apps need:
 ```
 
 See `docs/reusable-ui-github-packages.md` for the full consumer and publishing flow.
+
+## License
+
+MIT. See `LICENSE`.

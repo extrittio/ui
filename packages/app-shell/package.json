@@ -2,7 +2,7 @@
   "name": "@extrittio/app-shell",
   "version": "0.1.0",
   "description": "Reusable Extrittio workspace and public site shells, navigation, footer, and error boundary.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://github.com/extrittio/ui/tree/main/packages/app-shell#readme",
   "bugs": {
     "url": "https://github.com/extrittio/ui/issues"

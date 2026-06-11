@@ -2,7 +2,7 @@
   "name": "@extrittio/interactions",
   "version": "0.1.0",
   "description": "Reusable keyboard, focus-region, roving-focus, and form-navigation helpers.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://github.com/extrittio/ui/tree/main/packages/interactions#readme",
   "bugs": {
     "url": "https://github.com/extrittio/ui/issues"

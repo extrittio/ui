@@ -70,7 +70,7 @@ git tag ui-v0.1.1
 git push origin ui-v0.1.1
 ```
 
-The workflow runs `npm ci`, `npm run format:check`, `npm run lint`, `npm run build`, and then `npm publish --workspaces` with `GITHUB_TOKEN`.
+The workflow runs `npm ci`, `npm run format:check`, `npm run lint`, `npm run build`, `npm run build:playground`, and then publishes the public package workspaces with `GITHUB_TOKEN`.
 
 Manual local publishing is still possible when needed.
 

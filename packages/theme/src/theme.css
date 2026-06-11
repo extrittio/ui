@@ -1,5 +1,5 @@
 /**
- * Anduril-inspired Dark Theme - High Contrast, Minimal, Professional
+ * Dark Theme - High Contrast, Minimal, Professional
  *
  * This theme uses Blueprint.js v6 color system properly:
  * - Blueprint's .bp6-dark class handles most text/UI colors automatically
@@ -133,7 +133,7 @@ p {
   color: hsl(var(--foreground));
 }
 
-/* Blueprint.js overrides for Anduril style - Work WITH Blueprint, not against it */
+/* Blueprint.js overrides for dark theme - Work WITH Blueprint, not against it */
 .bp6-dark {
   background-color: var(--content-bg);
 }

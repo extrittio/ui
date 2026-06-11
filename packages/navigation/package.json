@@ -2,6 +2,19 @@
   "name": "@extrittio/navigation",
   "version": "0.1.0",
   "description": "Shared workspace and site navigation, badge, project, and user types for Extrittio-style apps.",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/extrittio/ui/tree/main/packages/navigation#readme",
+  "bugs": {
+    "url": "https://github.com/extrittio/ui/issues"
+  },
+  "keywords": [
+    "extrittio",
+    "navigation",
+    "react",
+    "typescript",
+    "workspace",
+    "site"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

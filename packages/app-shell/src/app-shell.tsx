@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from "react";
-import { Button, Navbar, NavbarGroup } from "@blueprintjs/core";
+import { Button } from "@blueprintjs/core";
 import {
   clearKeyboardFocusRegions,
   hasOpenBlockingOverlay,
@@ -9,6 +9,7 @@ import {
 import type { NavBadge, NavGroup, Project, User } from "@extrittio/navigation";
 import { AppSidebar } from "./app-sidebar";
 import { ErrorBoundary } from "./error-boundary";
+import { WorkspaceNavbar } from "./workspace-navbar";
 import "./main-layout.css";
 
 export interface AppShellProps {
@@ -98,35 +99,38 @@ export const AppShell = ({
       />
 
       <div className="main-content">
-        <Navbar className="top-navbar">
-          <NavbarGroup>
-            <Button
-              className="desktop-collapse-button"
-              icon={
-                sidebarCollapsed
-                  ? "double-chevron-right"
-                  : "double-chevron-left"
-              }
-              minimal
-              onClick={onToggleSidebar}
-              title="Toggle Sidebar (⌘B)"
-            />
-            {breadcrumb && (
-              <span className="navbar-breadcrumb">{breadcrumb}</span>
-            )}
-          </NavbarGroup>
-
-          <NavbarGroup align="right">
-            {onOpenCommandPalette && (
+        <WorkspaceNavbar
+          left={
+            <>
               <Button
-                icon="search"
+                className="desktop-collapse-button"
+                icon={
+                  sidebarCollapsed
+                    ? "double-chevron-right"
+                    : "double-chevron-left"
+                }
                 minimal
-                title="Search (⌘K)"
-                onClick={onOpenCommandPalette}
+                onClick={onToggleSidebar}
+                title="Toggle Sidebar (⌘B)"
               />
-            )}
-          </NavbarGroup>
-        </Navbar>
+              {breadcrumb && (
+                <span className="navbar-breadcrumb">{breadcrumb}</span>
+              )}
+            </>
+          }
+          right={
+            <>
+              {onOpenCommandPalette && (
+                <Button
+                  icon="search"
+                  minimal
+                  title="Search (⌘K)"
+                  onClick={onOpenCommandPalette}
+                />
+              )}
+            </>
+          }
+        />
 
         <div
           className="page-content"

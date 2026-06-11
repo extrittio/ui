@@ -1,7 +1,7 @@
 {
   "name": "@extrittio/app-shell",
   "version": "0.1.0",
-  "description": "Reusable Extrittio application shell, sidebar, navbar, and error boundary.",
+  "description": "Reusable Extrittio workspace and public site shells, navigation, footer, and error boundary.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

@@ -1,18 +1,18 @@
 # Extrittio UI
 
-Reusable frontend packages for Extrittio-style operations applications.
+Reusable frontend packages for Extrittio workspace and public site applications.
 
 This repository owns the `@extrittio/*` UI package workspace:
 
-| Package                      | Purpose                                                                    |
-| ---------------------------- | -------------------------------------------------------------------------- |
-| `@extrittio/app-shell`       | Application chrome, sidebar, top navbar, and error boundary.               |
-| `@extrittio/command-palette` | Reusable command palette frame and keyboard handling.                      |
-| `@extrittio/data-client`     | Backend-agnostic Axios client factory with token and unauthorized hooks.   |
-| `@extrittio/interactions`    | Keyboard, focus-region, roving-focus, form-navigation, and shortcut hooks. |
-| `@extrittio/navigation`      | Shared navigation, badge, project, and user types.                         |
-| `@extrittio/theme`           | Theme provider and dark theme CSS custom properties.                       |
-| `@extrittio/ui`              | Toolbar, status LED, search, filter pill, and empty-state primitives.      |
+| Package                      | Purpose                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
+| `@extrittio/app-shell`       | Workspace and public site chrome: shells, navigation, footer, and error boundary.         |
+| `@extrittio/command-palette` | Reusable command palette frame and keyboard handling.                                     |
+| `@extrittio/data-client`     | Backend-agnostic Axios client factory with token and unauthorized hooks.                  |
+| `@extrittio/interactions`    | Keyboard, focus-region, roving-focus, form-navigation, and shortcut hooks.                |
+| `@extrittio/navigation`      | Shared workspace and site navigation, badge, project, and user types.                     |
+| `@extrittio/theme`           | Theme provider and dark theme CSS custom properties.                                      |
+| `@extrittio/ui`              | Workspace controls plus public site sections, heroes, grids, metrics, and CTA primitives. |
 
 ## Development
 
@@ -24,6 +24,20 @@ npm run format:check
 ```
 
 The packages build typed ESM output into each `packages/*/dist` directory. Generated `dist` folders are not committed.
+
+## Playground
+
+Use the private Vite playground to preview the workspace shell, public site shell, demo frame, and reusable site primitives while developing the packages:
+
+```bash
+npm run dev:playground
+```
+
+Production-check the playground with:
+
+```bash
+npm run build:playground
+```
 
 ## Release
 

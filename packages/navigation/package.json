@@ -1,7 +1,7 @@
 {
   "name": "@extrittio/navigation",
   "version": "0.1.0",
-  "description": "Shared navigation, badge, project, and user types for Extrittio-style apps.",
+  "description": "Shared workspace and site navigation, badge, project, and user types for Extrittio-style apps.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

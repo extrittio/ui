@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "workspaces": [
+    "examples/playground",
     "packages/navigation",
     "packages/interactions",
     "packages/ui",
@@ -15,12 +16,14 @@
   "scripts": {
     "build": "npm run build:packages",
     "clean:packages": "node scripts/clean-package-dist.mjs",
-    "build:packages": "npm run clean:packages && npm run build --workspaces --if-present",
+    "build:packages": "npm run clean:packages && npm run build --workspace @extrittio/navigation --workspace @extrittio/interactions --workspace @extrittio/ui --workspace @extrittio/theme --workspace @extrittio/data-client --workspace @extrittio/command-palette --workspace @extrittio/app-shell",
+    "dev:playground": "npm --workspace @extrittio/ui-playground run dev",
+    "build:playground": "npm --workspace @extrittio/ui-playground run build",
     "pack:packages": "node scripts/pack-ui-packages.mjs",
-    "publish:packages": "npm run build:packages && npm publish --workspaces",
-    "lint": "eslint packages scripts",
-    "format": "prettier --write packages scripts docs README.md package.json tsconfig.json tsconfig.package.json eslint.config.js",
-    "format:check": "prettier --check packages scripts docs README.md package.json tsconfig.json tsconfig.package.json eslint.config.js"
+    "publish:packages": "npm run build:packages && npm publish --workspace @extrittio/navigation --workspace @extrittio/interactions --workspace @extrittio/ui --workspace @extrittio/theme --workspace @extrittio/data-client --workspace @extrittio/command-palette --workspace @extrittio/app-shell",
+    "lint": "eslint packages examples scripts",
+    "format": "prettier --write packages examples scripts docs README.md package.json tsconfig.json tsconfig.package.json eslint.config.js",
+    "format:check": "prettier --check packages examples scripts docs README.md package.json tsconfig.json tsconfig.package.json eslint.config.js"
   },
   "devDependencies": {
     "@blueprintjs/core": "^6.3.2",

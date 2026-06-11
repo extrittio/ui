@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -33,6 +33,7 @@ function run(command, args) {
   }
 }
 
+rmSync(packageDir, { recursive: true, force: true });
 mkdirSync(packageDir, { recursive: true });
 mkdirSync(npmCacheDir, { recursive: true });
 
